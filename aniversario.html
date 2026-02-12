@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Nuestros 2 Meses</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  background: radial-gradient(circle at center, #1b1b2f, #0f0f1a);
+  color: white;
+  text-align: center;
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+.seccion {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+#segunda {
+  display: none;
+}
+
+.titulo {
+  font-family: 'Great Vibes', cursive;
+  font-size: 60px;
+}
+
+/* TEXTO ELEGANTE */
+.texto {
+  max-width: 700px;
+  margin: 20px;
+  font-size: 20px;
+  line-height: 1.6;
+  font-family: "Times New Roman", Times, serif;
+}
+
+.corazon {
+  font-size: 110px;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.corazon:hover {
+  transform: scale(1.2);
+}
+
+/* GALERÍA EN FILA */
+.galeria {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+/* FOTOS */
+.foto {
+  width: 200px;
+  max-width: 90%;
+  height: auto;
+  border-radius: 20px;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 1.5s ease;
+  box-shadow: 0 0 30px rgba(255,255,255,0.3);
+}
+
+/* FUEGOS ARTIFICIALES */
+.firework {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  animation: explode 1s ease-out forwards;
+}
+
+@keyframes explode {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(40); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="primera" class="seccion">
+  <div class="titulo">Tengo algo que decirte…</div>
+  <div class="corazon" onclick="iniciar()">❤️</div>
+</div>
+
+<div id="segunda" class="seccion">
+  <div class="titulo">Feliz 2 Meses Amor</div>
+
+  <div class="texto">
+    Gracias por estos dos meses tan llenos de momentos bonitos.  
+    Me haces sentir feliz, seguro y amado.  
+    Y si pudiera volver a empezar… te elegiría siempre.
+  </div>
+
+  <div class="galeria">
+    <img src="amor 1.jpeg" class="foto">
+    <img src="amor 2.jpeg" class="foto">
+    <img src="amor 3.jpeg" class="foto">
+  </div>
+</div>
+
+<!-- MÚSICA -->
+<audio id="musica" loop>
+  <source src="te amo.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function iniciar() {
+  document.getElementById("primera").style.display = "none";
+  document.getElementById("segunda").style.display = "flex";
+
+  document.getElementById("musica").play();
+
+  mostrarFotos();
+  fuegos();
+}
+
+function mostrarFotos() {
+  let fotos = document.querySelectorAll(".foto");
+  fotos.forEach((foto, i) => {
+    setTimeout(() => {
+      foto.style.opacity = "1";
+      foto.style.transform = "translateY(0)";
+    }, i * 1500);
+  });
+}
+
+function fuegos() {
+  setInterval(() => {
+    let boom = document.createElement("div");
+    boom.className = "firework";
+    boom.style.left = Math.random() * window.innerWidth + "px";
+    boom.style.top = Math.random() * window.innerHeight + "px";
+    boom.style.background =
+      "hsl(" + Math.random() * 360 + ", 100%, 70%)";
+    document.body.appendChild(boom);
+    setTimeout(() => boom.remove(), 1000);
+  }, 300);
+}
+</script>
+
+</body>
+<script>
+  setTimeout(() => {
+    document.querySelectorAll(".foto").forEach(img => {
+      img.style.display = "block";
+    });
+  }, 3000); // 3000 = 3 segundos (puedes cambiarlo)
+</script>
+</html>
